@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block title %}Analysis Results — NeuroVision AI{% endblock %}
+
+{% block content %}
+<div class="result-page">
+    <div class="result-header">
+        <span class="hero-badge">Analysis Complete</span>
+        <h1>Results</h1>
+    </div>
+
+    {% if predictions %}
+    <div class="result-image-container">
+        {% if filename == 'demo_sample.jpg' %}
+        <div class="demo-placeholder">
+            <div class="demo-icon">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+            </div>
+            <p>Demo Analysis</p>
+        </div>
+        {% else %}
+        <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Uploaded image">
+        {% endif %}
+    </div>
+
+    <div class="result-predictions">
+        <h2>Top Predictions</h2>
+        <div class="prediction-list">
+            {% for pred in predictions %}
+            <div class="prediction-item">
+                <span class="pred-rank">#{{ loop.index }}</span>
+                <span class="pred-label">{{ pred.description }}</span>
+                <span class="pred-confidence">{{ "%.1f"|format(pred.confidence * 100) }}%</span>
+                <div class="pred-bar">
+                    <div class="pred-bar-fill" style="width: {{ pred.confidence * 100 }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div style="text-align:center; margin-top: 32px;">
+        <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Analyze Another
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+{% block title %}About — NeuroVision AI{% endblock %}
+
+{% block content %}
+<div class="about-page">
+    <div class="section-header">
+        <span class="hero-badge">About</span>
+        <h2>About NeuroVision AI</h2>
+    </div>
+
+    <div class="about-content">
+        <p>
+            NeuroVision AI is an intelligent image recognition system powered by deep learning.
+            It uses a <strong>MobileNetV2</strong> neural network — a state-of-the-art convolutional
+            architecture that is both fast and accurate, making it ideal for real-time applications.
+        </p>
+
+        <p>
+            The model is pre-trained on the <strong>ImageNet</strong> dataset, which contains over
+            1.2 million labeled images across 1,000 categories. This allows NeuroVision AI to recognize
+            a wide variety of objects, animals, scenes, and everyday items with high accuracy.
+        </p>
+
+        <p>
+            Built as a portfolio project, NeuroVision AI demonstrates the complete lifecycle of
+            an AI-powered web application — from model loading and image preprocessing to
+            inference and result visualization.
+        </p>
+
+        <div class="tech-stack">
+            <div class="tech-item">
+                <span class="tech-dot"></span>
+                <span>Python 3.12</span>
+            </div>
+            <div class="tech-item">
+                <span class="tech-dot"></span>
+                <span>Flask 3.0</span>
+            </div>
+            <div class="tech-item">
+                <span class="tech-dot"></span>
+                <span>TensorFlow 2.15</span>
+            </div>
+            <div class="tech-item">
+                <span class="tech-dot"></span>
+                <span>MobileNetV2</span>
+            </div>
+            <div class="tech-item">
+                <span class="tech-dot"></span>
+                <span>Pillow / OpenCV</span>
+            </div>
+            <div class="tech-item">
+                <span class="tech-dot"></span>
+                <span>HTML5 / CSS3 / JS</span>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top: 32px;">
+            <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
